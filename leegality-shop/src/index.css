@@ -1,0 +1,146 @@
+/* ═══════════════════════════════════════════
+   SHOPLENS — DESIGN SYSTEM v2
+   Palette: Deep slate navy + warm ivory + electric violet
+   ═══════════════════════════════════════════ */
+
+:root {
+  /* Core palette */
+  --navy:       #0d1117;
+  --navy-2:     #161b27;
+  --navy-3:     #1e2535;
+  --navy-4:     #2a3245;
+
+  --slate:      #4a5568;
+  --slate-2:    #718096;
+  --slate-3:    #a0aec0;
+  --slate-4:    #cbd5e0;
+
+  --ivory:      #faf9f7;
+  --ivory-2:    #f4f2ee;
+  --ivory-3:    #ede9e2;
+  --white:      #ffffff;
+
+  /* Brand accent — electric violet */
+  --violet:     #7c3aed;
+  --violet-h:   #6d28d9;
+  --violet-s:   #8b5cf6;
+  --violet-soft:#ede9fe;
+  --violet-glow:rgba(124,58,237,0.25);
+
+  /* Semantic */
+  --green:      #059669;
+  --green-soft: #d1fae5;
+  --amber:      #d97706;
+  --amber-soft: #fef3c7;
+  --red:        #dc2626;
+  --red-soft:   #fee2e2;
+
+  /* Surfaces */
+  --surface:    var(--ivory);
+  --surface-2:  var(--ivory-2);
+  --surface-3:  var(--ivory-3);
+  --card:       var(--white);
+  --border:     #e8e4dc;
+  --border-2:   #d4cfc5;
+
+  /* Typography */
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-body:    'Plus Jakarta Sans', system-ui, sans-serif;
+
+  /* Radii */
+  --r-xs: 6px;
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 20px;
+  --r-xl: 28px;
+
+  /* Shadows */
+  --shadow-xs:  0 1px 2px rgba(13,17,23,0.06);
+  --shadow-sm:  0 1px 4px rgba(13,17,23,0.08), 0 2px 8px rgba(13,17,23,0.04);
+  --shadow-md:  0 4px 16px rgba(13,17,23,0.10), 0 2px 6px rgba(13,17,23,0.06);
+  --shadow-lg:  0 12px 36px rgba(13,17,23,0.14), 0 4px 12px rgba(13,17,23,0.08);
+  --shadow-xl:  0 24px 64px rgba(13,17,23,0.18);
+  --shadow-violet: 0 8px 24px rgba(124,58,237,0.3);
+
+  /* Timing */
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --t-fast: 0.12s;
+  --t-base: 0.2s;
+  --t-slow: 0.35s;
+}
+
+/* ── Reset ── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; text-size-adjust: 100%; }
+body {
+  font-family: var(--font-body);
+  background: var(--surface);
+  color: var(--navy);
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; outline: none; background: none; }
+input  { font-family: inherit; outline: none; }
+img    { max-width: 100%; display: block; }
+ul, ol { list-style: none; }
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 5px; height: 5px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border-2); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: var(--slate-3); }
+
+/* ── Focus ring ── */
+:focus-visible {
+  outline: 2.5px solid var(--violet);
+  outline-offset: 3px;
+  border-radius: var(--r-xs);
+}
+
+/* ── Reduced motion ── */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* ── Global animations ── */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+@keyframes shimmer {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.45; }
+}
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.94); }
+  to   { opacity: 1; transform: scale(1); }
+}
+@keyframes slideInLeft {
+  from { opacity: 0; transform: translateX(-20px); }
+  to   { opacity: 1; transform: translateX(0); }
+}
+
+/* ── Utility ── */
+.sr-only {
+  position: absolute; width: 1px; height: 1px;
+  padding: 0; margin: -1px; overflow: hidden;
+  clip: rect(0,0,0,0); white-space: nowrap; border: 0;
+}
